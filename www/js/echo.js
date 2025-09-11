@@ -1,4 +1,4 @@
-var ipServeur = '172.17.50.134'     // Adresse ip du serveur  
+var ipServeur = 'localhost'     // Adresse ip du serveur  
 var ws;                             // Variable pour l'instance de la WebSocket.
 
 window.onload = function () {
@@ -48,3 +48,22 @@ function BPEnvoyer() {
         window.alert("La connexion WebSocket n'est pas encore ouverte.");
     }
 }
+
+/*  ****************** Broadcast clients WebSocket  **************   */
+var aWss = expressWs.getWss('/echo'); 
+var WebSocket = require('ws');
+aWss.broadcast = function broadcast(data) {
+    console.log("Broadcast aux clients navigateur : %s", data);
+    message = ws._socket._peername.address + ws._socket._peername.port + ' : ' + message; 
+    aWss.clients.forEach(function each(client) {
+        if (client.readyState == WebSocket.OPEN) {
+            client.send(data, function ack(error) {
+                console.log("    -  %s-%s", client._socket.remoteAddress,
+                    client._socket.remotePort);
+                if (error) {
+                    console.log('ERREUR websocket broadcast : %s', error.toString());
+                }
+            });
+        }
+    });
+}; 

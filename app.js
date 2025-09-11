@@ -11,7 +11,7 @@ exp.use(express.static(__dirname + '/www'));
 
 exp.get('/', function (req, res) {
     console.log('Reponse a un client'); 
-    res.sendFile(__dirname + '/www/index.html');
+    res.sendFile(__dirname + '/www/textchat.html');
 }); 
 
 /*  *************** serveur WebSocket express *********************   */
