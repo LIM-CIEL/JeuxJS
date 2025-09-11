@@ -34,9 +34,6 @@ exp.ws('/echo', function (ws, req) {
     });
 });
 
-/*  ****** Serveur web et WebSocket en ecoute sur le port 80  ********   */
-exp.listen(port, function () {
-    console.log('Serveur en ecoute sur le port ' + port);
 });
 
 
